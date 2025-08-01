@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Matematika Kelas 4</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/file-saver/dist/FileSaver.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #800000, #A52A2A, #D2B48C);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .btn-primary {
+            background-color: #FF6B6B;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background-color: #FF5252;
+            transform: scale(1.05);
+        }
+        
+        .btn-secondary {
+            background-color: #4ECDC4;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #36B5AC;
+            transform: scale(1.05);
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .menu-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #FF6B6B;
+        }
+        
+        .quiz-option {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: #FF6B6B;
+            background-color: #FFF0F0;
+        }
+        
+        .quiz-option.selected {
+            border-color: #FF6B6B;
+            background-color: #FF6B6B;
+            color: white;
+        }
+        
+        .quiz-option.correct {
+            border-color: #4CAF50;
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #F44336;
+            background-color: #F44336;
+            color: white;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #FF6B6B;
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .material-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .material-title {
+            color: #800000;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #800000;
+            padding-bottom: 10px;
+        }
+        
+        .example-box {
+            background-color: #FFF9C4;
+            border-left: 5px solid #FFC107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .practice-box {
+            background-color: #E3F2FD;
+            border-left: 5px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .math-step {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .highlight {
+            background-color: #FFECB3;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .math-image {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .character {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            z-index: 100;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Beranda -->
+        <div id="beranda" class="container mx-auto px-4 py-10">
+            <div class="card p-8 text-center">
+                <div class="flex justify-center mb-6">
+                    <svg class="w-32 h-32 float-animation" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="80" fill="#FFD700"/>
+                        <circle cx="70" cy="80" r="10" fill="#000"/>
+                        <circle cx="130" cy="80" r="10" fill="#000"/>
+                        <path d="M70 120 Q100 150 130 120" stroke="#000" stroke-width="5" fill="none"/>
+                        <path d="M60 60 L40 40" stroke="#000" stroke-width="5"/>
+                        <path d="M140 60 L160 40" stroke="#000" stroke-width="5"/>
+                    </svg>
+                </div>
+                <h1 class="text-4xl font-bold text-purple-800 mb-4">Media Pembelajaran Matematika</h1>
+                <h2 class="text-2xl font-semibold text-purple-600 mb-6">Kelas 4 Kurikulum Merdeka</h2>
+                <p class="text-lg text-gray-700 mb-8">BAB 1: Bilangan Cacah sampai 10.000</p>
+                <button id="mulai-btn" class="btn-primary text-xl px-10 py-4">Mulai Belajar</button>
+            </div>
+        </div>
+
+        <!-- Form Input Nama -->
+        <div id="form-input" class="container mx-auto px-4 py-10 hidden">
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold text-center mb-6">Sebelum Memulai</h2>
+                <div class="mb-4">
+                    <label for="nama-sekolah" class="block text-gray-700 font-semibold mb-2">Nama Sekolah</label>
+                    <input type="text" id="nama-sekolah" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Masukkan nama sekolah">
+                </div>
+                <div class="mb-6">
+                    <label for="nama-siswa" class="block text-gray-700 font-semibold mb-2">Nama Siswa</label>
+                    <input type="text" id="nama-siswa" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Masukkan nama siswa">
+                </div>
+                <div class="text-center">
+                    <button id="submit-form" class="btn-primary">Lanjutkan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Utama -->
+        <div id="menu-utama" class="container mx-auto px-4 py-10 hidden">
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold text-center mb-6">Menu Utama</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <div class="menu-item" id="menu-materi">
+                        <div class="menu-icon">📚</div>
+                        <h3 class="text-xl font-bold mb-2">Materi</h3>
+                        <p class="text-gray-600">Pelajari materi perkalian dan pembagian</p>
+                    </div>
+                    <div class="menu-item" id="menu-quiz">
+                        <div class="menu-icon">❓</div>
+                        <h3 class="text-xl font-bold mb-2">Quiz</h3>
+                        <p class="text-gray-600">Uji pemahaman dengan soal-soal</p>
+                    </div>
+                    <div class="menu-item" id="menu-peringkat">
+                        <div class="menu-icon">🏆</div>
+                        <h3 class="text-xl font-bold mb-2">Peringkat</h3>
+                        <p class="text-gray-600">Lihat peringkat terbaik</p>
+                    </div>
+                    <div class="menu-item" id="menu-rekap">
+                        <div class="menu-icon">📊</div>
+                        <h3 class="text-xl font-bold mb-2">Rekap</h3>
+                        <p class="text-gray-600">Lihat rekap nilai siswa</p>
+                    </div>
+                    <div class="menu-item" id="menu-export">
+                        <div class="menu-icon">📥</div>
+                        <h3 class="text-xl font-bold mb-2">Export Excel</h3>
+                        <p class="text-gray-600">Unduh data dalam format Excel</p>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <p class="text-gray-600 mb-2">Selamat datang, <span id="nama-siswa-display" class="font-bold text-purple-600"></span>!</p>
+                    <p class="text-gray-600">Sekolah: <span id="nama-sekolah-display" class="font-bold text-purple-600"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Materi -->
+        <div id="materi" class="container mx-auto px-4 py-10 hidden">
+            <div class="card p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Materi Pembelajaran</h2>
+                    <button id="kembali-dari-materi" class="btn-secondary">Kembali ke Menu</button>
+                </div>
+                
+                <div class="material-section">
+                    <h3 class="material-title">Perkalian Bilangan Cacah Sampai 100</h3>
+                    
+                    <div class="example-box">
+                        <h4 class="font-bold text-lg mb-2">Perkalian Cara Panjang</h4>
+                        <p>Perhatikan langkah berikut!</p>
+                        <p class="my-2">Ada 12 kotak donat, setiap kotak berisi 4 donat.</p>
+                        <p class="font-bold">Jadi banyaknya donat adalah 48 donat</p>
+                        
+                        <div class="math-step">
+                            <p>12 × 4 = ...</p>
+                            <p>12 × 4 = (10 + 2) × 4</p>
+                            <p>12 × 4 = (10 × 4) + (2 × 4)</p>
+                            <p>= 40 + 8</p>
+                            <p>= 48</p>
+                        </div>
+                        
+                        <div class="flex justify-center my-4">
+                            <svg width="200" height="150" viewBox="0 0 200 150">
+                                <rect x="10" y="10" width="180" height="130" fill="#FFF9C4" stroke="#FFC107" stroke-width="2"/>
+                                <text x="100" y="40" text-anchor="middle" font-size="16" font-weight="bold">12 × 4 = 48</text>
+                                <text x="100" y="70" text-anchor="middle" font-size="14">(10 + 2) × 4</text>
+                                <text x="100" y="100" text-anchor="middle" font-size="14">(10 × 4) + (2 × 4) = 40 + 8 = 48</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="example-box mt-6">
+                        <h4 class="font-bold text-lg mb-2">Perkalian Cara Bersusun Tanpa Menyimpan</h4>
+                        <p>12 kotak donat, setiap kotak berisi 4 buah donat.</p>
+                        <p class="font-bold">Jadi jumlah donat sebanyak 48 buah.</p>
+                        
+                        <div class="flex justify-center my-4">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <rect x="10" y="10" width="100" height="100" fill="#FFF9C4" stroke="#FFC107" stroke-width="2"/>
+                                <text x="60" y="40" text-anchor="middle" font-size="18" font-weight="bold">1 2</text>
+                                <text x="60" y="60" text-anchor="middle" font-size="18" font-weight="bold">× 4</text>
+                                <line x1="40" y1="70" x2="80" y2="70" stroke="#000" stroke-width="2"/>
+                                <text x="60" y="90" text-anchor="middle" font-size="18" font-weight="bold">4 8</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="example-box mt-6">
+                        <h4 class="font-bold text-lg mb-2">Perkalian Cara Panjang (Contoh Lain)</h4>
+                        <p>14 tumpuk kelereng, setiap tumpuk berisi 5 butir kelereng.</p>
+                        
+                        <div class="math-step">
+                            <p>14 × 5 = (10 + 4) × 5</p>
+                            <p>= (10 × 5) + (4 × 5)</p>
+                            <p>= 50 + 20</p>
+                            <p>= 70 butir kelereng</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-box mt-6">
+                        <h4 class="font-bold text-lg mb-2">Perkalian Cara Bersusun dengan Menyimpan</h4>
+                        <p>Ayo Mencoba</p>
+                        <p>14 tumpuk kelereng, setiap tumpukan berisi 5 butir kelereng.</p>
+                        <p class="font-bold">Jadi jumlah kelereng sebanyak 70 butir</p>
+                        
+                        <div class="flex justify-center my-4">
+                            <svg width="120" height="150" viewBox="0 0 120 150">
+                                <rect x="10" y="10" width="100" height="130" fill="#FFF9C4" stroke="#FFC107" stroke-width="2"/>
+                                <text x="60" y="40" text-anchor="middle" font-size="18" font-weight="bold">1 4</text>
+                                <text x="60" y="60" text-anchor="middle" font-size="18" font-weight="bold">× 5</text>
+                                <line x1="40" y1="70" x2="80" y2="70" stroke="#000" stroke-width="2"/>
+                                <text x="60" y="90" text-anchor="middle" font-size="18" font-weight="bold">7 0</text>
+                                <text x="60" y="120" text-anchor="middle" font-size="14">1 × 5 = 5</text>
+                                <text x="60" y="140" text-anchor="middle" font-size="14">4 × 5 = 20</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-box mt-6">
+                        <h4 class="font-bold text-lg mb-2">Contoh Soal</h4>
+                        <p>Selesaikan perkalian berikut dengan cara susun panjang atau cara pendek!</p>
+                        <ol class="list-decimal ml-6 mt-2">
+                            <li>32 × 3 = ...</li>
+                            <li>24 × 2 = ...</li>
+                            <li>37 × 2 = ...</li>
+                            <li>52 × 5 = ...</li>
+                            <li>48 × 7 = ...</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="practice-box mt-6">
+                        <h4 class="font-bold text-lg mb-2">Soal Cerita</h4>
+                        <ol class="list-alpha ml-6 mt-2">
+                            <li>Asep memiliki 12 ayam, setiap ayam dalam satu hari menghabiskan 3 mangkok makanan. Berapa mangkok makanan yang harus disediakan Asep setiap harinya?</li>
+                            <li>Perpustakaan SD Pelangi memiliki 2 rak buku, setiap rak berisi 45 buku. Berapakah jumlah keseluruhan buku di perpustakaan SD Pelangi?</li>
+                            <li>Ibu sedang memasang kancing pada 14 baju seragam. Setiap baju membutuhkan 7 kancing. Berapa kancing yang ibu siapkan untuk dipasang pada seluruh baju seragam?</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="material-section mt-8">
+                    <h3 class="material-title">Pembagian Bilangan Cacah sampai 100</h3>
+                    
+                    <div class="example-box">
+                        <h4 class="font-bold text-lg mb-2">Pembagian dengan Cara Pembagian Bersusun</h4>
+                        <p>48 buah permen akan dibagikan kepada 4 anak dituliskan dalam bentuk:</p>
+                        
+                        <div class="flex justify-center my-4">
+                            <svg width="150" height="150" viewBox="0 0 150 150">
+                                <rect x="10" y="10" width="130" height="130" fill="#E3F2FD" stroke="#2196F3" stroke-width="2"/>
+                                <text x="75" y="40" text-anchor="middle" font-size="18" font-weight="bold">12</text>
+                                <text x="40" y="70" text-anchor="middle" font-size="18" font-weight="bold">4)48</text>
+                                <text x="40" y="90" text-anchor="middle" font-size="18" font-weight="bold">  4</text>
+                                <line x1="40" y1="95" x2="60" y2="95" stroke="#000" stroke-width="1"/>
+                                <text x="40" y="115" text-anchor="middle" font-size="18" font-weight="bold">  08</text>
+                                <text x="40" y="135" text-anchor="middle" font-size="18" font-weight="bold">  8</text>
+                                <line x1="40" y1="140" x2="60" y2="140" stroke="#000" stroke-width="1"/>
+                                <text x="40" y="155" text-anchor="middle" font-size="18" font-weight="bold">  0</text>
+                            </svg>
+                        </div>
+                        
+                        <p class="mt-4">Operasi pembagian bersusun terhadap suatu bilangan, dilakukan dari nilai tempat yang terbesar (puluhan ke satuan).</p>
+                        <p class="mt-2">1 × 4 = 4. Letakkan 4 di bawah "yang dibagi" pada puluhan. Kurangkan 4 dengan 4 hasilnya 0. Turunkan 8 pada nilai tempat satuan.</p>
+                    </div>
+                    
+                    <div class="practice-box mt-6">
+                        <h4 class="font-bold text-lg mb-2">Contoh Soal</h4>
+                        <p>Dengan menggunakan pembagian bersusun hitunglah:</p>
+                        <ol class="list-alpha ml-6 mt-2">
+                            <li>24 : 2 = ….</li>
+                            <li>96 : 3 = ….</li>
+                            <li>96 : 6 = ….</li>
+                            <li>72 : 3 = ….</li>
+                            <li>75 : 5 = ….</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="practice-box mt-6">
+                        <h4 class="font-bold text-lg mb-2">Soal Cerita</h4>
+                        <ol class="list-alpha ml-6 mt-2">
+                            <li>Ayah mendapat hadiah satu kaleng permen yang berisi 36 butir permen. Ayah membagikan sama banyak kepada dua anaknya, Tono dan Tini. Berapa permen yang diterima Tini?</li>
+                            <li>Pak Bejo memanen 64 buah alpukat. Pak Bejo berkeinginan memberikan kepada tetangga terdekat. Pak Bejo membagi sama rata hasil panennya kepada 3 tetangganya dan juga untuk dirinya. Berapakah buah alpukat yang diterima masing-masing tetangga Pak Bejo?</li>
+                            <li>Ibu mempunyai sebanyak 81 kue yang akan diletakkan pada kotak kue. Setiap kotak kue berisi 3 kue. Berapa kotak yang harus disiapkan ibu?</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz -->
+        <div id="quiz" class="container mx-auto px-4 py-10 hidden">
+            <div class="card p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Quiz Matematika</h2>
+                    <div>
+                        <span class="text-lg font-semibold mr-4">Soal: <span id="current-question">1</span>/<span id="total-questions">10</span></span>
+                        <button id="kembali-dari-quiz" class="btn-secondary">Kembali ke Menu</button>
+                    </div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress" style="width: 10%"></div>
+                </div>
+                
+                <div id="question-container" class="mb-6">
+                    <h3 id="question-text" class="text-xl font-semibold mb-4">Pertanyaan akan muncul di sini</h3>
+                    <div id="options-container" class="space-y-3">
+                        <!-- Options will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="flex justify-between">
+                    <button id="prev-question" class="btn-secondary" disabled>Sebelumnya</button>
+                    <button id="next-question" class="btn-primary">Selanjutnya</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hasil Quiz -->
+        <div id="hasil-quiz" class="container mx-auto px-4 py-10 hidden">
+            <div class="card p-8 text-center">
+                <h2 class="text-2xl font-bold mb-4">Hasil Quiz</h2>
+                
+                <div class="mb-6">
+                    <div class="text-6xl font-bold text-purple-600 mb-2"><span id="nilai-akhir">0</span>/100</div>
+                    <p class="text-lg" id="hasil-message">Pesan hasil akan muncul di sini</p>
+                </div>
+                
+                <div class="flex justify-center space-x-4 mb-6">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-500 mb-1"><span id="jawaban-benar">0</span></div>
+                        <p>Jawaban Benar</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-red-500 mb-1"><span id="jawaban-salah">0</span></div>
+                        <p>Jawaban Salah</p>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <canvas id="hasil-chart" width="300" height="300"></canvas>
+                </div>
+                
+                <div class="flex justify-center space-x-4">
+                    <button id="lihat-rekap" class="btn-secondary">Lihat Rekap</button>
+                    <button id="kembali-ke-menu" class="btn-primary">Kembali ke Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Peringkat -->
+        <div id="peringkat" class="container mx-auto px-4 py-10 hidden">
+            <div class="card p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Peringkat Siswa</h2>
+                    <button id="kembali-dari-peringkat" class="btn-secondary">Kembali ke Menu</button>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr>
+                                <th>Peringkat</th>
+                                <th>Nama</th>
+                                <th>Sekolah</th>
+                                <th>Nilai</th>
+                            </tr>
+                        </thead>
+                        <tbody id="peringkat-table-body">
+                            <!-- Data peringkat akan diisi di sini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rekap -->
+        <div id="rekap" class="container mx-auto px-4 py-10 hidden">
+            <div class="card p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Rekap Nilai</h2>
+                    <button id="kembali-dari-rekap" class="btn-secondary">Kembali ke Menu</button>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="filter-sekolah" class="block text-gray-700 font-semibold mb-2">Filter Sekolah:</label>
+                    <select id="filter-sekolah" class="w-full md:w-1/3 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option value="semua">Semua Sekolah</option>
+                        <!-- Opsi sekolah akan diisi di sini -->
+                    </select>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Sekolah</th>
+                                <th>Nilai</th>
+                                <th>Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekap-table-body">
+                            <!-- Data rekap akan diisi di sini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Excel -->
+        <div id="export-excel" class="container mx-auto px-4 py-10 hidden">
+            <div class="card p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Export Data ke Excel</h2>
+                    <button id="kembali-dari-export" class="btn-secondary">Kembali ke Menu</button>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="export-filter-sekolah" class="block text-gray-700 font-semibold mb-2">Filter Sekolah:</label>
+                    <select id="export-filter-sekolah" class="w-full md:w-1/3 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option value="semua">Semua Sekolah</option>
+                        <!-- Opsi sekolah akan diisi di sini -->
+                    </select>
+                </div>
+                
+                <div class="overflow-x-auto mb-6">
+                    <table class="w-full">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Sekolah</th>
+                                <th>Nilai</th>
+                                <th>Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="export-table-body">
+                            <!-- Data export akan diisi di sini -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="text-center">
+                    <button id="download-excel" class="btn-primary">
+                        <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Download Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="character">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" fill="#FFD700"/>
+            <circle cx="35" cy="40" r="5" fill="#000"/>
+            <circle cx="65" cy="40" r="5" fill="#000"/>
+            <path d="M35 65 Q50 75 65 65" stroke="#000" stroke-width="3" fill="none"/>
+        </svg>
+    </div>
+
+    <script>
+        // Data soal quiz
+        const allQuestions = [
+            {
+                question: "Hasil dari 32 × 3 adalah...",
+                options: ["86", "96", "106", "116"],
+                answer: 1
+            },
+            {
+                question: "Hasil dari 24 × 2 adalah...",
+                options: ["48", "46", "44", "42"],
+                answer: 0
+            },
+            {
+                question: "Hasil dari 37 × 2 adalah...",
+                options: ["64", "74", "84", "94"],
+                answer: 1
+            },
+            {
+                question: "Hasil dari 52 × 5 adalah...",
+                options: ["250", "260", "270", "280"],
+                answer: 1
+            },
+            {
+                question: "Hasil dari 48 × 7 adalah...",
+                options: ["316", "326", "336", "346"],
+                answer: 2
+            },
+            {
+                question: "Asep memiliki 12 ayam, setiap ayam dalam satu hari menghabiskan 3 mangkok makanan. Berapa mangkok makanan yang harus disediakan Asep setiap harinya?",
+                options: ["24", "36", "48", "60"],
+                answer: 1
+            },
+            {
+                question: "Perpustakaan SD Pelangi memiliki 2 rak buku, setiap rak berisi 45 buku. Berapakah jumlah keseluruhan buku di perpustakaan SD Pelangi?",
+                options: ["80", "85", "90", "95"],
+                answer: 2
+            },
+            {
+                question: "Ibu sedang memasang kancing pada 14 baju seragam. Setiap baju membutuhkan 7 kancing. Berapa kancing yang ibu siapkan untuk dipasang pada seluruh baju seragam?",
+                options: ["84", "91", "98", "105"],
+                answer: 2
+            },
+            {
+                question: "Hasil dari 24 : 2 adalah...",
+                options: ["10", "12", "14", "16"],
+                answer: 1
+            },
+            {
+                question: "Hasil dari 96 : 3 adalah...",
+                options: ["32", "34", "36", "38"],
+                answer: 0
+            },
+            {
+                question: "Hasil dari 96 : 6 adalah...",
+                options: ["16", "18", "20", "22"],
+                answer: 0
+            },
+            {
+                question: "Hasil dari 72 : 3 adalah...",
+                options: ["24", "26", "28", "30"],
+                answer: 0
+            },
+            {
+                question: "Hasil dari 75 : 5 adalah...",
+                options: ["15", "20", "25", "30"],
+                answer: 0
+            },
+            {
+                question: "Ayah mendapat hadiah satu kaleng permen yang berisi 36 butir permen. Ayah membagikan sama banyak kepada dua anaknya, Tono dan Tini. Berapa permen yang diterima Tini?",
+                options: ["12", "18", "24", "30"],
+                answer: 1
+            },
+            {
+                question: "Pak Bejo memanen 64 buah alpukat. Pak Bejo membagi sama rata hasil panennya kepada 3 tetangganya dan juga untuk dirinya. Berapakah buah alpukat yang diterima masing-masing?",
+                options: ["12", "14", "16", "18"],
+                answer: 2
+            },
+            {
+                question: "Ibu mempunyai sebanyak 81 kue yang akan diletakkan pada kotak kue. Setiap kotak kue berisi 3 kue. Berapa kotak yang harus disiapkan ibu?",
+                options: ["23", "25", "27", "29"],
+                answer: 2
+            },
+            {
+                question: "Hasil dari (15 + 5) × 4 adalah...",
+                options: ["60", "70", "80", "90"],
+                answer: 2
+            },
+            {
+                question: "Hasil dari 42 : 6 + 3 adalah...",
+                options: ["7", "9", "10", "12"],
+                answer: 1
+            },
+            {
+                question: "Jika 8 × 7 = 56, maka 56 : 8 = ...",
+                options: ["5", "6", "7", "8"],
+                answer: 2
+            },
+            {
+                question: "Hasil dari 16 × 5 adalah...",
+                options: ["60", "70", "80", "90"],
+                answer: 2
+            },
+            {
+                question: "Hasil dari 63 : 9 adalah...",
+                options: ["5", "6", "7", "8"],
+                answer: 2
+            },
+            {
+                question: "Budi memiliki 6 kantong kelereng. Setiap kantong berisi 8 kelereng. Berapa jumlah kelereng Budi?",
+                options: ["42", "48", "54", "60"],
+                answer: 1
+            },
+            {
+                question: "Hasil dari 28 × 3 adalah...",
+                options: ["74", "84", "94", "104"],
+                answer: 1
+            },
+            {
+                question: "Hasil dari 45 : 5 adalah...",
+                options: ["7", "8", "9", "10"],
+                answer: 2
+            },
+            {
+                question: "Ani memiliki 60 permen. Ia ingin membagikan kepada 12 temannya sama banyak. Berapa permen yang diterima setiap teman Ani?",
+                options: ["3", "4", "5", "6"],
+                answer: 2
+            }
+        ];
+
+        // Variabel global
+        let currentView = "beranda";
+        let userData = {
+            nama: "",
+            sekolah: "",
+            nilai: 0
+        };
+        let quizData = {
+            questions: [],
+            currentQuestionIndex: 0,
+            userAnswers: [],
+            score: 0
+        };
+        let allResults = JSON.parse(localStorage.getItem('quizResults')) || [];
+        let schools = new Set();
+
+        // Fungsi untuk menampilkan view
+        function showView(viewId) {
+            document.querySelectorAll("#app > div").forEach(div => {
+                div.classList.add("hidden");
+            });
+            document.getElementById(viewId).classList.remove("hidden");
+            currentView = viewId;
+        }
+
+        // Fungsi untuk mengacak array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Fungsi untuk memilih 10 soal acak
+        function selectRandomQuestions() {
+            const shuffledQuestions = shuffleArray([...allQuestions]);
+            return shuffledQuestions.slice(0, 10);
+        }
+
+        // Fungsi untuk mengacak opsi jawaban
+        function shuffleOptions(question) {
+            const options = [...question.options];
+            const correctAnswer = options[question.answer];
+            const shuffledOptions = shuffleArray(options);
+            const newAnswer = shuffledOptions.indexOf(correctAnswer);
+            
+            return {
+                ...question,
+                options: shuffledOptions,
+                answer: newAnswer
+            };
+        }
+
+        // Fungsi untuk memulai quiz
+        function startQuiz() {
+            // Pilih 10 soal acak
+            const selectedQuestions = selectRandomQuestions();
+            
+            // Acak opsi jawaban untuk setiap soal
+            quizData.questions = selectedQuestions.map(q => shuffleOptions(q));
+            quizData.currentQuestionIndex = 0;
+            quizData.userAnswers = Array(quizData.questions.length).fill(null);
+            quizData.score = 0;
+            
+            // Tampilkan soal pertama
+            displayQuestion();
+            
+            // Update UI
+            document.getElementById("current-question").textContent = "1";
+            document.getElementById("total-questions").textContent = quizData.questions.length;
+            document.querySelector(".progress").style.width = "10%";
+            
+            showView("quiz");
+        }
+
+        // Fungsi untuk menampilkan soal
+        function displayQuestion() {
+            const question = quizData.questions[quizData.currentQuestionIndex];
+            const questionText = document.getElementById("question-text");
+            const optionsContainer = document.getElementById("options-container");
+            
+            // Tampilkan teks soal
+            questionText.textContent = `${quizData.currentQuestionIndex + 1}. ${question.question}`;
+            
+            // Bersihkan opsi sebelumnya
+            optionsContainer.innerHTML = "";
+            
+            // Tampilkan opsi jawaban
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement("div");
+                optionElement.className = "quiz-option";
+                optionElement.dataset.index = index;
+                
+                // Jika user sudah menjawab soal ini sebelumnya, tandai pilihan yang dipilih
+                if (quizData.userAnswers[quizData.currentQuestionIndex] === index) {
+                    optionElement.classList.add("selected");
+                }
+                
+                const optionLetter = String.fromCharCode(65 + index); // A, B, C, D
+                optionElement.textContent = `${optionLetter}. ${option}`;
+                
+                optionElement.addEventListener("click", () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Update tombol navigasi
+            document.getElementById("prev-question").disabled = quizData.currentQuestionIndex === 0;
+            document.getElementById("next-question").textContent = 
+                quizData.currentQuestionIndex === quizData.questions.length - 1 ? "Selesai" : "Selanjutnya";
+            
+            // Update progress bar
+            const progress = ((quizData.currentQuestionIndex + 1) / quizData.questions.length) * 100;
+            document.querySelector(".progress").style.width = `${progress}%`;
+        }
+
+        // Fungsi untuk memilih opsi jawaban
+        function selectOption(optionIndex) {
+            // Simpan jawaban user
+            quizData.userAnswers[quizData.currentQuestionIndex] = optionIndex;
+            
+            // Update UI
+            const optionsContainer = document.getElementById("options-container");
+            const options = optionsContainer.querySelectorAll(".quiz-option");
+            
+            options.forEach(option => {
+                option.classList.remove("selected");
+                if (parseInt(option.dataset.index) === optionIndex) {
+                    option.classList.add("selected");
+                }
+            });
+        }
+
+        // Fungsi untuk menghitung nilai akhir
+        function calculateScore() {
+            let correctAnswers = 0;
+            
+            quizData.questions.forEach((question, index) => {
+                if (quizData.userAnswers[index] === question.answer) {
+                    correctAnswers++;
+                }
+            });
+            
+            quizData.score = Math.round((correctAnswers / quizData.questions.length) * 100);
+            return {
+                score: quizData.score,
+                correct: correctAnswers,
+                incorrect: quizData.questions.length - correctAnswers
+            };
+        }
+
+        // Fungsi untuk menampilkan hasil quiz
+        function showQuizResult() {
+            const result = calculateScore();
+            
+            document.getElementById("nilai-akhir").textContent = result.score;
+            document.getElementById("jawaban-benar").textContent = result.correct;
+            document.getElementById("jawaban-salah").textContent = result.incorrect;
+            
+            // Tampilkan pesan berdasarkan nilai
+            const message = document.getElementById("hasil-message");
+            if (result.score >= 80) {
+                message.textContent = "Hebat! Kamu menguasai materi dengan sangat baik!";
+                message.className = "text-lg text-green-600";
+            } else if (result.score >= 60) {
+                message.textContent = "Bagus! Kamu sudah cukup memahami materi.";
+                message.className = "text-lg text-blue-600";
+            } else {
+                message.textContent = "Jangan menyerah! Belajar lagi ya!";
+                message.className = "text-lg text-orange-600";
+            }
+            
+            // Buat chart hasil
+            const ctx = document.getElementById("hasil-chart").getContext("2d");
+            new Chart(ctx, {
+                type: "pie",
+                data: {
+                    labels: ["Benar", "Salah"],
+                    datasets: [{
+                        data: [result.correct, result.incorrect],
+                        backgroundColor: ["#4CAF50", "#F44336"],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+            
+            // Simpan hasil ke localStorage
+            const newResult = {
+                nama: userData.nama,
+                sekolah: userData.sekolah,
+                nilai: result.score,
+                tanggal: new Date().toLocaleDateString("id-ID")
+            };
+            
+            allResults.push(newResult);
+            localStorage.setItem("quizResults", JSON.stringify(allResults));
+            
+            // Update daftar sekolah
+            schools.add(userData.sekolah);
+            
+            // Tampilkan view hasil
+            showView("hasil-quiz");
+        }
+
+        // Fungsi untuk menampilkan peringkat
+        function showRankings() {
+            const sortedResults = [...allResults].sort((a, b) => b.nilai - a.nilai);
+            const tableBody = document.getElementById("peringkat-table-body");
+            
+            tableBody.innerHTML = "";
+            
+            if (sortedResults.length === 0) {
+                const row = document.createElement("tr");
+                row.innerHTML = `<td colspan="4" class="text-center py-4">Belum ada data peringkat</td>`;
+                tableBody.appendChild(row);
+                return;
+            }
+            
+            sortedResults.forEach((result, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${result.nama}</td>
+                    <td>${result.sekolah}</td>
+                    <td>${result.nilai}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk menampilkan rekap
+        function showRecap(filter = "semua") {
+            const tableBody = document.getElementById("rekap-table-body");
+            tableBody.innerHTML = "";
+            
+            let filteredResults = [...allResults];
+            if (filter !== "semua") {
+                filteredResults = allResults.filter(result => result.sekolah === filter);
+            }
+            
+            if (filteredResults.length === 0) {
+                const row = document.createElement("tr");
+                row.innerHTML = `<td colspan="5" class="text-center py-4">Belum ada data rekap</td>`;
+                tableBody.appendChild(row);
+                return;
+            }
+            
+            filteredResults.forEach((result, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${result.nama}</td>
+                    <td>${result.sekolah}</td>
+                    <td>${result.nilai}</td>
+                    <td>${result.tanggal}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk menampilkan data export
+        function showExportData(filter = "semua") {
+            const tableBody = document.getElementById("export-table-body");
+            tableBody.innerHTML = "";
+            
+            let filteredResults = [...allResults];
+            if (filter !== "semua") {
+                filteredResults = allResults.filter(result => result.sekolah === filter);
+            }
+            
+            if (filteredResults.length === 0) {
+                const row = document.createElement("tr");
+                row.innerHTML = `<td colspan="5" class="text-center py-4">Belum ada data untuk diekspor</td>`;
+                tableBody.appendChild(row);
+                return;
+            }
+            
+            filteredResults.forEach((result, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${result.nama}</td>
+                    <td>${result.sekolah}</td>
+                    <td>${result.nilai}</td>
+                    <td>${result.tanggal}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk mengekspor data ke Excel
+        function exportToExcel(filter = "semua") {
+            let filteredResults = [...allResults];
+            if (filter !== "semua") {
+                filteredResults = allResults.filter(result => result.sekolah === filter);
+            }
+            
+            if (filteredResults.length === 0) {
+                alert("Tidak ada data untuk diekspor");
+                return;
+            }
+            
+            // Buat worksheet
+            const ws = XLSX.utils.json_to_sheet(filteredResults.map((result, index) => ({
+                No: index + 1,
+                Nama: result.nama,
+                Sekolah: result.sekolah,
+                Nilai: result.nilai,
+                Tanggal: result.tanggal
+            })));
+            
+            // Buat workbook
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Rekap Nilai");
+            
+            // Ekspor ke file Excel
+            const fileName = filter === "semua" ? 
+                "Rekap_Nilai_Semua_Sekolah.xlsx" : 
+                `Rekap_Nilai_${filter.replace(/\s+/g, "_")}.xlsx`;
+            
+            XLSX.writeFile(wb, fileName);
+        }
+
+        // Fungsi untuk memperbarui daftar sekolah di filter
+        function updateSchoolFilters() {
+            const filterSekolah = document.getElementById("filter-sekolah");
+            const exportFilterSekolah = document.getElementById("export-filter-sekolah");
+            
+            // Simpan opsi yang dipilih saat ini
+            const selectedSchool = filterSekolah.value;
+            const exportSelectedSchool = exportFilterSekolah.value;
+            
+            // Bersihkan opsi yang ada
+            filterSekolah.innerHTML = '<option value="semua">Semua Sekolah</option>';
+            exportFilterSekolah.innerHTML = '<option value="semua">Semua Sekolah</option>';
+            
+            // Tambahkan opsi sekolah
+            schools.forEach(school => {
+                filterSekolah.innerHTML += `<option value="${school}">${school}</option>`;
+                exportFilterSekolah.innerHTML += `<option value="${school}">${school}</option>`;
+            });
+            
+            // Kembalikan opsi yang dipilih sebelumnya
+            if (selectedSchool && schools.has(selectedSchool)) {
+                filterSekolah.value = selectedSchool;
+            }
+            
+            if (exportSelectedSchool && schools.has(exportSelectedSchool)) {
+                exportFilterSekolah.value = exportSelectedSchool;
+            }
+        }
+
+        // Event Listeners
+        document.addEventListener("DOMContentLoaded", function() {
+            // Inisialisasi daftar sekolah dari data yang ada
+            allResults.forEach(result => {
+                schools.add(result.sekolah);
+            });
+            
+            // Tombol Mulai di Beranda
+            document.getElementById("mulai-btn").addEventListener("click", function() {
+                showView("form-input");
+            });
+            
+            // Submit Form Input
+            document.getElementById("submit-form").addEventListener("click", function() {
+                const namaSekolah = document.getElementById("nama-sekolah").value.trim();
+                const namaSiswa = document.getElementById("nama-siswa").value.trim();
+                
+                if (!namaSekolah || !namaSiswa) {
+                    alert("Mohon isi nama sekolah dan nama siswa terlebih dahulu!");
+                    return;
+                }
+                
+                userData.nama = namaSiswa;
+                userData.sekolah = namaSekolah;
+                
+                // Tambahkan sekolah ke daftar
+                schools.add(namaSekolah);
+                updateSchoolFilters();
+                
+                // Tampilkan nama di menu utama
+                document.getElementById("nama-siswa-display").textContent = namaSiswa;
+                document.getElementById("nama-sekolah-display").textContent = namaSekolah;
+                
+                showView("menu-utama");
+            });
+            
+            // Menu Materi
+            document.getElementById("menu-materi").addEventListener("click", function() {
+                showView("materi");
+            });
+            
+            // Menu Quiz
+            document.getElementById("menu-quiz").addEventListener("click", function() {
+                startQuiz();
+            });
+            
+            // Menu Peringkat
+            document.getElementById("menu-peringkat").addEventListener("click", function() {
+                showRankings();
+                showView("peringkat");
+            });
+            
+            // Menu Rekap
+            document.getElementById("menu-rekap").addEventListener("click", function() {
+                showRecap();
+                showView("rekap");
+            });
+            
+            // Menu Export Excel
+            document.getElementById("menu-export").addEventListener("click", function() {
+                showExportData();
+                showView("export-excel");
+            });
+            
+            // Tombol Kembali dari Materi
+            document.getElementById("kembali-dari-materi").addEventListener("click", function() {
+                showView("menu-utama");
+            });
+            
+            // Tombol Kembali dari Quiz
+            document.getElementById("kembali-dari-quiz").addEventListener("click", function() {
+                if (confirm("Apakah kamu yakin ingin keluar dari quiz? Progres tidak akan disimpan.")) {
+                    showView("menu-utama");
+                }
+            });
+            
+            // Tombol Sebelumnya di Quiz
+            document.getElementById("prev-question").addEventListener("click", function() {
+                if (quizData.currentQuestionIndex > 0) {
+                    quizData.currentQuestionIndex--;
+                    document.getElementById("current-question").textContent = quizData.currentQuestionIndex + 1;
+                    displayQuestion();
+                }
+            });
+            
+            // Tombol Selanjutnya di Quiz
+            document.getElementById("next-question").addEventListener("click", function() {
+                if (quizData.currentQuestionIndex < quizData.questions.length - 1) {
+                    quizData.currentQuestionIndex++;
+                    document.getElementById("current-question").textContent = quizData.currentQuestionIndex + 1;
+                    displayQuestion();
+                } else {
+                    showQuizResult();
+                }
+            });
+            
+            // Tombol Lihat Rekap di Hasil Quiz
+            document.getElementById("lihat-rekap").addEventListener("click", function() {
+                showRecap();
+                showView("rekap");
+            });
+            
+            // Tombol Kembali ke Menu di Hasil Quiz
+            document.getElementById("kembali-ke-menu").addEventListener("click", function() {
+                showView("menu-utama");
+            });
+            
+            // Tombol Kembali dari Peringkat
+            document.getElementById("kembali-dari-peringkat").addEventListener("click", function() {
+                showView("menu-utama");
+            });
+            
+            // Tombol Kembali dari Rekap
+            document.getElementById("kembali-dari-rekap").addEventListener("click", function() {
+                showView("menu-utama");
+            });
+            
+            // Tombol Kembali dari Export
+            document.getElementById("kembali-dari-export").addEventListener("click", function() {
+                showView("menu-utama");
+            });
+            
+            // Filter Sekolah di Rekap
+            document.getElementById("filter-sekolah").addEventListener("change", function() {
+                showRecap(this.value);
+            });
+            
+            // Filter Sekolah di Export
+            document.getElementById("export-filter-sekolah").addEventListener("change", function() {
+                showExportData(this.value);
+            });
+            
+            // Tombol Download Excel
+            document.getElementById("download-excel").addEventListener("click", function() {
+                const filter = document.getElementById("export-filter-sekolah").value;
+                exportToExcel(filter);
+            });
+            
+            // Inisialisasi filter sekolah
+            updateSchoolFilters();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'968160d330e5880e',t:'MTc1NDAwOTgxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
